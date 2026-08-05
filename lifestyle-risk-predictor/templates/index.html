@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MediSense – AI Lifestyle Risk Predictor</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(135deg, #A7E7F1, #D4F6F9);
+            height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            padding: 40px;
+            border-radius: 30px;
+
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* -------- Left Side -------- */
+
+        .left-section {
+            width: 55%;
+        }
+
+        .title {
+            font-family: "Patrick Hand", cursive;
+            font-size: 44px;
+            color: #003537;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #004a4c;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 40px;
+        }
+
+        .field-label {
+            font-family: "Inter", sans-serif;
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #003537;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #d3d3d3;
+            background: #ffffffcc;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: #00a7b5;
+            box-shadow: 0 0 8px rgba(0,167,181,0.4);
+        }
+
+        .submit-btn {
+            margin-top: 30px;
+            padding: 12px 20px;
+            width: 180px;
+            border-radius: 50px;
+            border: none;
+            background: #00a7b5;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #008a94;
+        }
+
+        /* -------- Right Illustration -------- */
+        .side-art {
+    position: absolute;
+    bottom: 50px;
+    right: 0px;
+    width: 500px;               /* enlarged */
+    opacity: 0.85;              /* soft blending */
+    pointer-events: none;       /* cannot accidentally click */
+    user-select: none;
+}
+
+
+        @keyframes float {
+            0%   { transform: translateY(0px); }
+            50%  { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left-section">
+        <div class="title">MediSense</div>
+        <div class="subtitle">AI-powered lifestyle risk assessment</div>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <div>
+                    <div class="field-label">Age</div>
+                    <input type="number" name="age" required>
+                </div>
+
+                <div>
+                    <div class="field-label">Height (cm)</div>
+                    <input type="number" name="height_cm" required>
+                </div>
+
+                <div>
+                    <div class="field-label">Weight (kg)</div>
+                    <input type="number" name="weight_kg" required>
+                </div>
+
+                <div>
+                    <div class="field-label">Sleep (hours/day)</div>
+                    <input type="number" name="sleep" required>
+                </div>
+
+                <div>
+                    <div class="field-label">Stress (0–10)</div>
+                    <input type="number" name="stress" min="0" max="10" required>
+                </div>
+
+                <div>
+                    <div class="field-label">Screen Time (hours/day)</div>
+                    <input type="number" name="screen" required>
+                </div>
+
+                <div>
+                    <div class="field-label">Water Intake (glasses/day)</div>
+                    <input type="number" name="water" required>
+                </div>
+
+                <div>
+                    <div class="field-label">Gender</div>
+                    <select name="gender">
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <div class="field-label">Smoking</div>
+                    <select name="smoking">
+                        <option>Never</option>
+                        <option>Occasionally</option>
+                        <option>Regularly</option>
+                    </select>
+                </div>
+
+                <div>
+                    <div class="field-label">Alcohol</div>
+                    <select name="alcohol">
+                        <option>None</option>
+                        <option>Occasionally</option>
+                        <option>Frequently</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="submit-btn">Predict Risk</button>
+        </form>
+    </div>
+
+    <!-- RIGHT ILLUSTRATION -->
+    <img src="/static/doctor1.png" class="side-art">
+
+</div>
+
+</body>
+</html>

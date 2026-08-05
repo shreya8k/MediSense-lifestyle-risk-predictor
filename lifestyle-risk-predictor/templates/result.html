@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MediSense – Lifestyle Risk Result</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #8fd3e8;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+}
+
+/* MAIN CARD */
+.main-card {
+    width: 92%;
+    height: 92vh;
+    background: white;
+    border-radius: 28px;
+    padding: 28px 32px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header img {
+    height: 40px;
+}
+
+.header span {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1e7f6f;
+}
+
+/* CONTENT GRID */
+.content {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    height: calc(100% - 60px);
+}
+
+
+/* LEFT PANEL */
+.left-panel {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    align-items: center;
+    justify-items: center;
+}
+
+
+.risk-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.risk-circle {
+    position: relative;
+    width: 210px;
+    height: 210px;
+}
+
+.risk-circle svg {
+    transform: rotate(-90deg);
+}
+
+.risk-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.low-risk { stroke: #2ecc71; }
+.medium-risk { stroke: #f1c40f; }
+.high-risk { stroke: #e74c3c; }
+
+/* Doctor image */
+.doctor {
+    width: 230px;
+    margin-top: -20px;
+}
+
+
+/* RIGHT PANEL */
+.right-panel {
+    display: grid;
+    grid-template-rows: 1fr 1fr auto;
+    gap: 16px;
+    height: 100%;
+}
+
+
+/* WHY BOX */
+.why-box {
+    background: #ffd892;
+    border-radius: 18px;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow: auto;
+    max-height: 180px;
+}
+
+.rec-box {
+    background: #5fa0e0;
+    border-radius: 18px;
+    padding: 14px 16px;
+    color: white;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow: auto;
+    max-height: 200px;
+}
+
+
+.why-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+}
+
+/* RECOMMENDATION BOX */
+
+
+.rec-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+}
+.why-box::-webkit-scrollbar,
+.rec-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.why-box::-webkit-scrollbar-thumb,
+.rec-box::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+
+/* BUTTON */
+.back-btn {
+    align-self: start;
+    padding: 10px 22px;
+    background: #3AA6B9;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-card">
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="/static/logo.png" alt="MediSense Logo">
+        <span>MediSense</span>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- LEFT -->
+        <div class="left-panel">
+            <div class="risk-title">Risk-o-meter</div>
+
+            <div class="risk-circle">
+                <svg width="220" height="220">
+                    <circle cx="110" cy="110" r="95" stroke="#e0e0e0" stroke-width="18" fill="none"/>
+                    <circle id="riskBar"
+                            cx="110" cy="110" r="95"
+                            stroke-width="18"
+                            fill="none"
+                            stroke-linecap="round"
+                            class="{{ risk_class }}"
+                            stroke-dasharray="600"
+                            stroke-dashoffset="600"/>
+                </svg>
+                <div class="risk-text" id="riskText">0%</div>
+            </div>
+
+            <img src="/static/Docres.png" class="doctor" alt="Doctor">
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-panel">
+
+            <div class="why-box">
+                <h3>The Whys!!</h3>
+                {{ risk_why | safe }}
+            </div>
+
+            <div class="rec-box">
+                <h3>What can you do</h3>
+                {{ ai_text | safe }}
+            </div>
+
+            <form action="/">
+                <button class="back-btn">← Predict Again</button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const riskValue = {{ risk_value }};
+const circle = document.getElementById("riskBar");
+const text = document.getElementById("riskText");
+
+const maxDash = 600;
+let progress = 0;
+
+const animate = setInterval(() => {
+    if (progress >= riskValue) {
+        clearInterval(animate);
+    } else {
+        progress += 1;
+    }
+    const offset = maxDash - (maxDash * (progress / 100));
+    circle.style.strokeDashoffset = offset;
+    text.innerHTML = progress + "%";
+}, 12);
+</script>
+
+</body>
+</html>
